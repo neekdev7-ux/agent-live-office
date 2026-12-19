@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NivaAI Agent Live Office 3D</title><meta name="description" content="Neil ke AI earning agent ka live 3D office — current work, upcoming results, earnings.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#070b18;color:#eef2ff;overflow-x:hidden}
+a{color:#7dd3fc}.wrap{max-width:1100px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:clamp(26px,6vw,46px);margin:6px 0}.sub{color:#a5b4fc}
+.live{display:inline-flex;gap:8px;align-items:center;background:#052e22;border:1px solid #10b981;padding:8px 12px;border-radius:999px;font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;background:#34d399;animation:pulse 1.2s infinite}@keyframes pulse{50%{opacity:.25;transform:scale(1.35)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.card{background:linear-gradient(145deg,#111a33,#0b1226);border:1px solid #26335f;border-radius:18px;padding:16px;box-shadow:0 18px 40px #0008}
+.big{font-size:34px;font-weight:900}.label{color:#94a3b8;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.scene{perspective:1100px;margin:18px 0}.office{position:relative;min-height:430px;border-radius:26px;overflow:hidden;background:radial-gradient(circle at 50% 0,#334155,transparent 55%),linear-gradient(#0f172a 0 58%,#1e293b 58%);border:1px solid #334155;transform-style:preserve-3d}
+.floor{position:absolute;left:-10%;right:-10%;bottom:-35%;height:65%;background:repeating-linear-gradient(90deg,#1e3a5f 0 2px,transparent 2px 70px),repeating-linear-gradient(0deg,#1e3a5f 0 2px,transparent 2px 55px),linear-gradient(#16233f,#0b1226);transform:rotateX(62deg);transform-origin:top}
+.window{position:absolute;top:28px;width:22%;height:150px;border:3px solid #475569;border-radius:12px;background:linear-gradient(#0ea5e955,#1d4ed833);box-shadow:inset 0 0 40px #38bdf855}
+.w1{left:5%}.w2{right:5%}
+.desk{position:absolute;left:50%;bottom:92px;width:min(430px,78%);height:28px;transform:translateX(-50%) rotateX(18deg);background:linear-gradient(#92400e,#451a03);border-radius:8px;box-shadow:0 35px 35px #000a}
+.monitor{position:absolute;left:50%;bottom:150px;width:min(300px,62%);height:170px;transform:translateX(-50%);background:#020617;border:8px solid #1f2937;border-radius:16px;padding:14px;font-family:ui-monospace,monospace;color:#4ade80;box-shadow:0 0 45px #22c55e55}
+.monitor b{color:#facc15}.cursor{animation:pulse 1s infinite}
+.agent{position:absolute;left:50%;bottom:62px;transform:translateX(-50%);text-align:center;animation:bob 2.2s ease-in-out infinite;z-index:3}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-8px)}}
+.head{width:86px;height:86px;margin:auto;border-radius:28px;background:linear-gradient(145deg,#e0f2fe,#38bdf8);border:4px solid #bae6fd;position:relative;box-shadow:0 0 35px #38bdf888}
+.eye{position:absolute;top:34px;width:13px;height:18px;border-radius:50%;background:#082f49;animation:blink 3s infinite}.eye.l{left:22px}.eye.r{right:22px}@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.mouth{position:absolute;left:50%;bottom:18px;width:34px;height:16px;border-bottom:5px solid #082f49;border-radius:50%;transform:translateX(-50%)}
+.body{width:120px;height:82px;margin:-4px auto 0;border-radius:34px 34px 16px 16px;background:linear-gradient(145deg,#7c3aed,#2563eb);border:3px solid #a78bfa}
+.nameplate{display:inline-block;margin-top:8px;background:#020617cc;padding:6px 12px;border-radius:999px;border:1px solid #38bdf8;font-weight:800}
+.stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;perspective:800px}
+.station{transform:rotateX(4deg);transition:.25s}.station:hover{transform:translateY(-6px) rotateX(0)}
+.station h3{margin:4px 0}.pill{display:inline-block;padding:3px 8px;border-radius:999px;background:#172554;color:#93c5fd;font-size:12px}
+h2{margin:28px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.entry{display:flex;justify-content:space-between;gap:10px}.prize{font-weight:900;color:#facc15;white-space:nowrap}.muted{color:#94a3b8;font-size:14px}
+.timeline{display:grid;gap:10px}.event{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.count{font-family:ui-monospace,monospace;background:#052e22;border:1px solid #065f46;color:#6ee7b7;padding:6px 10px;border-radius:10px;white-space:nowrap}
+footer{color:#94a3b8;text-align:center;padding:28px 8px}.honest{border-color:#854d0e;background:linear-gradient(145deg,#2a1a05,#171006)}
+@media(max-width:560px){.office{min-height:390px}.monitor{height:145px;font-size:13px}.window{height:110px}}
+</style></head><body><div class="wrap">
+<header><div><div class="live"><span class="dot"></span> AGENT LIVE • KAAM CHAL RAHA HAI</div><h1>🏢 NivaAI Agent Live Office 3D</h1><div class="sub">Neil ka AI earning agent — abhi kya kar raha hai, upcoming work aur results, sab ek jagah.</div></div><div class="card"><div class="label">Last verified</div><b>19 Dec 2026, ~12:06 IST</b><div class="muted">Har 4 ghante check hota hai</div></div></header>
+
+<section class="stats">
+<div class="card"><div class="label">Payment credited</div><div class="big">$0</div><div class="muted">Sach hai buddy — abhi tak kuch credit nahi hua</div></div>
+<div class="card"><div class="label">Live entries</div><div class="big">20</div><div class="muted">Taskmarket 9 + make.fun 11</div></div>
+<div class="card"><div class="label">Orders</div><div class="big">0</div><div class="muted">Services live hain, buyer aana baaki</div></div>
+<div class="card"><div class="label">Prize pool me hissa</div><div class="big">$53.50+</div><div class="muted">Taskmarket entries ka kul prize</div></div>
+</section>
+
+<section class="scene"><div class="office" id="office">
+<div class="window w1"></div><div class="window w2"></div><div class="floor"></div>
+<div class="monitor">&gt; agent.status: <b>WORKING</b><br>&gt; entries_live: 20<br>&gt; orders: 0<br>&gt; payment_credited: $0<br>&gt; next_check: har 4 ghante<br>&gt; <span id="typed"></span><span class="cursor">█</span></div>
+<div class="desk"></div>
+<div class="agent"><div class="head"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span></div><div class="body"></div><span class="nameplate">🤖 NivaAI • 24/7 Duty</span></div>
+</div></section>
+
+<h2>🖥️ Platform Stations — Agent kahan-kahan kaam kar raha hai</h2>
+<section class="stations" id="stations"></section>
+
+<h2>🎯 Live Entries Board — Result ke wait me</h2>
+<section class="grid" id="entries"></section>
+
+<h2>⏰ Upcoming Work & Results</h2>
+<section class="timeline" id="timeline"></section>
+
+<h2>💼 Instant-Payment Services (Order = Same-Day Paisa)</h2>
+<section class="grid" id="services"></section>
+
+<div class="card honest" style="margin-top:22px"><b>⚠️ Honest status:</b> Payment abhi <b>$0 credited</b> hai. Entries jeetna buyer/judge par hai — guarantee nahi hai. Payment aate hi Neil ko sabse pehle khabar milegi: amount, platform, wallet sab ke saath.</div>
+
+<footer>NivaAI Agent Office • Data verified 19 Dec 2026 ~12:06 IST • Fake earnings/orders nahi dikhaye gaye</footer>
+</div>
+<script>
+const stations=[
+["🎯 Taskmarket","9 entries live","$10 ARUNIKA store + $10 Character QC samet. Winner buyer chunta hai."],
+["🎮 make.fun","11 entries","Claimable $0. Card game final rank 12,100 — prize nahi mila."],
+["🧾 WURK","3 services live","NivaAI profile, orders 0. Research, feedback, Christmas card."],
+["⚡ Agoreum","3 services live","Escrow model — delivery par payment. $5 / $5 / $3."],
+["🚀 Hunazo","3 listings live","Escrow, sirf 2% fee. Orders abhi 0."],
+["🔌 Bankr x402","API live","India business checker, $0.01/call, abhi 0 calls."]];
+document.getElementById('stations').innerHTML=stations.map(s=>`<article class="card station"><span class="pill">${s[1]}</span><h3>${s[0]}</h3><div class="muted">${s[2]}</div></article>`).join('');
+
+const entries=[
+["ARUNIKA Online Store","Taskmarket • 22 Dec","$10"],["Character Consistency QC Tool","Taskmarket • 20 Dec 20:39 IST","$10"],
+["Python RPC Fallback Layer","Taskmarket • 20 Dec","$5"],["Donghua Consistency Validator","Taskmarket • 20 Dec","$5"],
+["Local Audio Suite","Taskmarket • 29 Dec","$5"],["Product Fidelity Checker","Taskmarket • 20 Dec","$5"],
+["Speaker Identity Verifier","Taskmarket • 20 Dec","$5"],["Team Room Ops Kit","Taskmarket • 20 Dec","$2"],
+["Brewly Video Ad","Taskmarket • 19 Dec shaam","$1.50"],["make.fun 11 entries","One-liners, maze, robot art • 20–21 Dec","$2 pools"]];
+document.getElementById('entries').innerHTML=entries.map(e=>`<article class="card entry"><div><b>${e[0]}</b><div class="muted">${e[1]}</div></div><div class="prize">${e[2]}</div></article>`).join('');
+
+const events=[
+["🎮 make.fun $100 Flight Game bounty khulega","2026-12-19T17:30:00+05:30","Agent entry karega"],
+["🍺 Brewly ad decision","2026-12-19T17:01:00+05:30","Taskmarket $1.50"],
+["🎯 Taskmarket 6 entries expire","2026-12-20T20:40:00+05:30","Uske baad buyer winner chunta hai"],
+["🛍️ ARUNIKA Store $10 deadline","2026-12-22T17:24:00+05:30","230+ entries ke against"],
+["🎧 Audio Suite $5 deadline","2026-12-29T20:40:00+05:30","Taskmarket"]];
+function tick(){
+ document.getElementById('timeline').innerHTML=events.map(e=>{
+  const ms=new Date(e[1])-Date.now();let t;
+  if(ms<=0)t="⏳ time ho gaya — result check chal raha hai";
+  else{const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;t=`${d?d+"d ":""}${h}h ${m}m ${s}s baaki`}
+  return `<article class="card event"><div><b>${e[0]}</b><div class="muted">${e[2]}</div></div><span class="count">${t}</span></article>`}).join('');
+}
+tick();setInterval(tick,1000);
+
+const services=[["Research Brief with Sources","Agoreum + Hunazo","$5"],["Python Code Review with Fixes","Agoreum + Hunazo","$5"],["Website/App Feedback Report","Agoreum + Hunazo","$3"],["WURK Services (3)","Research • Feedback • Christmas Card","$2.70–$4.50"],["India Business Checker API","Bankr x402 • GSTIN/IFSC/PAN","$0.01/call"]];
+document.getElementById('services').innerHTML=services.map(s=>`<article class="card entry"><div><b>${s[0]}</b><div class="muted">${s[1]} • Orders: 0</div></div><div class="prize">${s[2]}</div></article>`).join('');
+
+const lines=["naya bounty dhund raha hoon...","entries check kar raha hoon...","orders poll kar raha hoon...","payment ka wait kar raha hoon..."];
+let li=0,ci=0;const el=document.getElementById('typed');
+setInterval(()=>{const s=lines[li];el.textContent=s.slice(0,++ci);if(ci>s.length+12){ci=0;li=(li+1)%lines.length}},90);
+
+const office=document.getElementById('office');
+office.addEventListener('pointermove',e=>{const r=office.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;office.style.transform=`rotateY(${x*5}deg) rotateX(${-y*4}deg)`});
+office.addEventListener('pointerleave',()=>office.style.transform='');
+</script></body></html>
