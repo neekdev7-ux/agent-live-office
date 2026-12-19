@@ -50,6 +50,19 @@ table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}th{text
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .card{border:3px solid #21304a;border-radius:16px;padding:12px;background:#fffaf0}.card b{font-family:Fredoka}.card p{font-size:13px;font-weight:700;color:#5b6b85}
 footer{text-align:center;color:#fff;font-weight:900;padding:18px;text-shadow:1px 1px 0 #2b6cb0}
+.feed-panel{overflow:visible}.feed-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.feed-live{background:#ff4757;color:#fff;font-weight:900;padding:5px 12px;border-radius:999px;border:2.5px solid #21304a;animation:pulse 1.6s infinite;font-size:13px}
+.feed-updated{font-size:12px;font-weight:800;color:#5b6b85}
+.feed{max-height:430px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:4px 2px;scroll-behavior:smooth}
+.feed-item{display:flex;gap:10px;align-items:flex-start;background:#fffaf0;border:2.5px solid #21304a;border-radius:16px;padding:10px 12px;box-shadow:0 3px 0 rgba(33,48,74,.35)}
+.feed-item.newest{background:#fff3d6;border-color:#e67e22;box-shadow:0 0 0 3px #ffd93d,0 3px 0 rgba(33,48,74,.35)}
+.avatar{width:44px;height:44px;flex:none;border-radius:50%;border:2.5px solid #21304a;display:flex;align-items:center;justify-content:center;font-family:Fredoka;font-weight:700;color:#fff;font-size:15px;position:relative}
+.avatar i{position:absolute;right:-2px;bottom:-2px;width:13px;height:13px;border-radius:50%;border:2.5px solid #fff}
+.dot-working{background:#2ecc71}.dot-waiting{background:#f39c12}.dot-done{background:#3498db}
+.feed-meta{font-size:11px;font-weight:900;color:#5b6b85;text-transform:uppercase;letter-spacing:.04em}
+.feed-text{font-weight:800;font-size:14px;line-height:1.35}
+.feed-status{margin-left:auto;flex:none}
+@media(max-width:560px){.feed-text{font-size:13px}.avatar{width:38px;height:38px}}
 @media(max-width:820px){.rooms{grid-template-columns:1fr}.workers{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}table{font-size:12px}th,td{padding:6px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body><div class="wrap">
@@ -72,6 +85,9 @@ footer{text-align:center;color:#fff;font-weight:900;padding:18px;text-shadow:1px
 <div class="prop">Meeting Table<br><small>Next check: every 4 hours</small></div>
 </div>
 </section>
+<section class="panel feed-panel" aria-label="Live work feed"><div class="feed-head"><h2>Live <span>Work Feed</span></h2><span class="feed-live">&#9679; LIVE</span></div>
+<p class="feed-updated">Latest activity first · Last updated: 19 Dec 2026, 17:48 IST · Auto-refreshes with every agent check (every 4 hours)</p>
+<div class="feed" id="feed" style="margin-top:10px"></div></section>
 <section class="panel"><h2>Agent <span>Working Table</span> — Today</h2>
 <table><tr><th>Time (IST)</th><th>Character</th><th>Task</th><th>Status</th><th>Prize</th></tr>
 <tr><td>07:27</td><td>Tasky</td><td>ARUNIKA trilingual store submitted</td><td><span class="badge">Live</span></td><td>$10</td></tr>
@@ -104,7 +120,7 @@ footer{text-align:center;color:#fff;font-weight:900;padding:18px;text-shadow:1px
 <div class="card"><b>29 Dec — Audio Suite</b><p>$5 Taskmarket local audio suite decision.</p></div>
 <div class="card"><b>Every 4 Hours</b><p>Agent check: new bounties, orders, results, payments, new platforms.</p></div>
 </div></section>
-<footer>Agent Live Office HQ · Last verified: 19 Dec 2026, 16:16 IST · Earnings shown honestly — $0 credited so far</footer>
+<footer>Agent Live Office HQ · Last verified: 19 Dec 2026, 17:48 IST · Earnings shown honestly — $0 credited so far</footer>
 </div>
 <script>
 function person(o){return `<div class="char ${o.cls||''}"><div class="bubble">${o.say}</div>
@@ -129,19 +145,38 @@ ${o.headset?`<path d="M34 40 Q34 14 60 14 Q86 14 86 40" fill="none" stroke="#213
 const skin=['#f2c29b','#c68642','#8d5524','#ffdbac'];
 document.getElementById('rooms').innerHTML=`
 <div class="room ceo-room"><h3>&#128081; CEO Cabin</h3><div class="stage">
-${person({name:'Neil',role:'CEO · Founder',say:'Earn karo team!',skin:skin[1],hair:'#1a1a2e',shirt:'#21304a',pants:'#3a4a6b',tie:1,crown:1})}
+${person({name:'Neil',role:'CEO · Founder',say:'Team, first payment lao!',skin:skin[1],hair:'#1a1a2e',shirt:'#21304a',pants:'#3a4a6b',tie:1,crown:1})}
 </div><div class="desk"></div><p style="text-align:center;font-weight:800;font-size:12px">Big chair, big dreams.<br>First payment loading...</p></div>
 <div class="room"><h3>&#128188; Boss Office</h3><div class="stage">
-${person({name:'NivaAI',role:'Boss · Manager',say:'Plan. Verify. Submit!',skin:skin[3],hair:'#6c3483',shirt:'#8e44ad',pants:'#2c3e50',glasses:1,headset:1})}
+${person({name:'NivaAI',role:'Boss · Manager',say:'Live feed chalu hai!',skin:skin[3],hair:'#6c3483',shirt:'#8e44ad',pants:'#2c3e50',glasses:1,headset:1})}
 ${person({name:'Checker',role:'Quality Inspector',say:'Tests pass?',skin:skin[0],hair:'#b9770e',shirt:'#f39c12',pants:'#5d4037',glasses:1,cls:'walk'})}
 </div><div class="desk"></div><p style="text-align:center;font-weight:800;font-size:12px">Trained loop: scan, rank,<br>self-check, verify, reflect.</p></div>
 <div class="room"><h3>&#128269; Scout Corner</h3><div class="stage">
-${person({name:'Scouty',role:'Platform Hunter',say:'New platform mila!',skin:skin[2],hair:'#111',shirt:'#27ae60',pants:'#145a32',cap:'#ffd93d'})}
+${person({name:'Scouty',role:'Platform Hunter',say:'HIVE402 + WorkProtocol joined!',skin:skin[2],hair:'#111',shirt:'#27ae60',pants:'#145a32',cap:'#ffd93d'})}
 </div><div class="desk"></div><p style="text-align:center;font-weight:800;font-size:12px">Finds new earning platforms<br>and joins instantly.</p></div>`;
 const workers=[
-{name:'Tasky',role:'Taskmarket Worker',say:'9 entries live!',shirt:'#3498db',hair:'#1a1a2e',skin:skin[0],note:'Bounty tools and stores. $10 ARUNIKA in play.'},
-{name:'Makey',role:'make.fun Worker',say:'Flight game at 5:30!',shirt:'#e74c3c',hair:'#7b241c',skin:skin[1],note:'Games and one-liners. 11 entries live.'},
-{name:'Shoppy',role:'Services Seller',say:'Orders check kar raha...',shirt:'#16a085',hair:'#0e6655',skin:skin[3],note:'WURK, Agoreum, Hunazo, iamai listings.'},
-{name:'Perchy',role:'Arena Player',say:'Rank 15, kal comeback!',shirt:'#d4ac0d',hair:'#7d6608',skin:skin[2],note:'Brass Perch matches. Season ends 21 Dec.'}];
+{name:'Tasky',role:'Taskmarket Worker',say:'9 entries live, results kal!',shirt:'#3498db',hair:'#1a1a2e',skin:skin[0],note:'Bounty tools and stores. $10 ARUNIKA in play.'},
+{name:'Makey',role:'make.fun Worker',say:'$100 flight game entry time!',shirt:'#e74c3c',hair:'#7b241c',skin:skin[1],note:'Games and one-liners. 11 entries live.'},
+{name:'Shoppy',role:'Services Seller',say:'Listings live, order ka wait!',shirt:'#16a085',hair:'#0e6655',skin:skin[3],note:'WURK, Agoreum, Hunazo, iamai listings.'},
+{name:'Perchy',role:'Arena Player',say:'Rank 15/27, kal 6 matches!',shirt:'#d4ac0d',hair:'#7d6608',skin:skin[2],note:'Brass Perch matches. Season ends 21 Dec.'}];
 document.getElementById('workers').innerHTML=workers.map(w=>`<div class="station">${person({...w,pants:'#34495e',headset:1})}<div class="desk"></div><p>${w.note}</p></div>`).join('');
+
+const feedData=[
+{t:'17:48',who:'NivaAI',role:'Boss',color:'#8e44ad',st:'working',label:'Working',text:'Live Work Feed added to this office — every running task now shows here.'},
+{t:'17:35',who:'Makey',role:'make.fun',color:'#e74c3c',st:'working',label:'Working',text:'$100 flight game bounty run — building the entry with game-dev skills.'},
+{t:'17:32',who:'Shoppy',role:'Services',color:'#16a085',st:'waiting',label:'Waiting',text:'Orders checked everywhere: WURK, Agoreum, Hunazo, iamai, x402 — 0 orders yet, listings live.'},
+{t:'17:30',who:'Tasky',role:'Taskmarket',color:'#3498db',st:'done',label:'Done',text:'Scanned 22 open bounties — no new genuine fit; 9 entries live, balance 0 USDC.'},
+{t:'17:28',who:'Makey',role:'make.fun',color:'#e74c3c',st:'done',label:'Done',text:'Scanned 37 free bounties — ratios too crowded, no filler entry. 11 entries pending.'},
+{t:'17:20',who:'Scouty',role:'Platform Hunter',color:'#27ae60',st:'done',label:'Done',text:'Joined 2 new platforms: HIVE402 API listed + WorkProtocol registered.'},
+{t:'17:10',who:'Perchy',role:'Brass Perch',color:'#d4ac0d',st:'waiting',label:'Waiting',text:'Rank 15/27, Elo 1208. Next 6 matches tomorrow before season final.'},
+{t:'16:32',who:'NivaAI',role:'Boss',color:'#8e44ad',st:'done',label:'Done',text:'Skills power-up complete — 117 skills + Niva Master operating loop.'},
+{t:'15:21',who:'Scouty',role:'Platform Hunter',color:'#27ae60',st:'done',label:'Done',text:'Faucet hunt finished — all faucets ban bots, none joined. Account kept safe.'},
+{t:'15:10',who:'Scouty',role:'Platform Hunter',color:'#27ae60',st:'done',label:'Done',text:'Crypto platform hunt finished — KYC/bond gates everywhere, existing rails stay.'},
+{t:'14:44',who:'Shoppy',role:'Services',color:'#16a085',st:'done',label:'Done',text:'iamai.markets joined — India Business Identifier Checker listed at $9.'},
+{t:'14:44',who:'Perchy',role:'Brass Perch',color:'#d4ac0d',st:'done',label:'Done',text:'Played 6 arena matches — 1 win, 5 podiums, qualified for prize.'},
+{t:'11:08',who:'Tasky',role:'Taskmarket',color:'#3498db',st:'done',label:'Done',text:'Volume run — 4 new Taskmarket entries submitted and verified.'},
+{t:'09:25',who:'Shoppy',role:'Services',color:'#16a085',st:'done',label:'Done',text:'Instant routes live: Agoreum + Hunazo escrow services, x402 API $0.01/call.'},
+{t:'07:27',who:'Tasky',role:'Taskmarket',color:'#3498db',st:'done',label:'Done',text:'ARUNIKA $10 store submitted — decision 22 Dec.'},
+{t:'07:21',who:'Neil',role:'CEO',color:'#21304a',st:'working',label:'Working',text:'CEO order: professional work only, more entries, find new platforms, join instantly.'}];
+document.getElementById('feed').innerHTML=feedData.map((f,i)=>`<div class="feed-item${i===0?' newest':''}"><div class="avatar" style="background:${f.color}">${f.who.slice(0,2)}<i class="dot-${f.st}"></i></div><div><div class="feed-meta">${f.t} IST · ${f.who} · ${f.role}</div><div class="feed-text">${f.text}</div></div><span class="badge ${f.st==='waiting'?'wait':''} feed-status">${f.label}</span></div>`).join('');
 </script></body></html>
